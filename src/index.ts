@@ -14,6 +14,7 @@ export interface CheckovOutput {
   stdout: string;
   stderr: string;
   code?: number;
+  exitCode: number;
 }
 
 class ServerlessCheckovPlugin implements Plugin {
