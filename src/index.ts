@@ -10,7 +10,7 @@ import type Plugin from 'serverless/classes/Plugin';
 
 const exec = promisify(execCallback);
 
-export interface CheckovBox<T> {
+export interface CheckovBox<T extends object> {
   value?: T;
 }
 
