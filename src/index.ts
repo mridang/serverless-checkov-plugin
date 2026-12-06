@@ -29,6 +29,7 @@ class ServerlessCheckovPlugin implements Plugin {
     };
   }
 
+  /** Starts pulling the Checkov image in the background. */
   pullImage() {
     this.logging.log.info('Prefetching Checkov image');
     try {
