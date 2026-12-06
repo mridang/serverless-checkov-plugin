@@ -10,6 +10,11 @@ import type Plugin from 'serverless/classes/Plugin';
 
 const exec = promisify(execCallback);
 
+export interface CheckovResult {
+  stdout: string;
+  stderr: string;
+}
+
 class ServerlessCheckovPlugin implements Plugin {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-checkov-plugin';
