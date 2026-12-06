@@ -10,6 +10,10 @@ import type Plugin from 'serverless/classes/Plugin';
 
 const exec = promisify(execCallback);
 
+export interface CheckovBox<T> {
+  value?: T;
+}
+
 export enum CheckovMode {
   Quiet = 'silent',
   Summary = 'summary',
