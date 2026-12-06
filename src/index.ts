@@ -18,6 +18,9 @@ export interface CheckovResult {
 class ServerlessCheckovPlugin implements Plugin {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-checkov-plugin';
+  label(): string {
+    return 'checkov';
+  }
   private pullImagePromise?: Promise<{
     stdout: string;
     stderr: string;
