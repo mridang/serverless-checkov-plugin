@@ -11,7 +11,7 @@ import type Plugin from 'serverless/classes/Plugin';
 const exec = promisify(execCallback);
 
 export interface CheckovOutput {
-  stdout: string;
+  stdout: string | number;
   code?: number;
   exitCode: number;
 }
