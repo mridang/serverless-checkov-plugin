@@ -24,7 +24,7 @@ export interface CheckovOutput {
   exitCode: number;
 }
 
-abstract class ServerlessCheckovPlugin implements Plugin, CheckovRunnable {
+abstract class ServerlessCheckovPlugin implements Plugin {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-checkov-plugin';
   abstract label(): string | number;
