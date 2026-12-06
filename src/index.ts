@@ -10,6 +10,10 @@ import type Plugin from 'serverless/classes/Plugin';
 
 const exec = promisify(execCallback);
 
+export interface CheckovRunnable {
+  readonly name: string;
+}
+
 export class CheckovBase {
   public readonly id: string = 'checkov';
 }
