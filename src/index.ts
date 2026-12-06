@@ -10,7 +10,7 @@ import type Plugin from 'serverless/classes/Plugin';
 
 const exec = promisify(execCallback);
 
-export interface CheckovResult {
+export interface CheckovOutput {
   stdout: string;
   stderr: string;
 }
