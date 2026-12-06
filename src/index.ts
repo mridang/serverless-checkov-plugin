@@ -50,7 +50,7 @@ class ServerlessCheckovPlugin implements Plugin {
     }
   }
 
-  private async runCheckov(): Promise<void> {
+  public async runCheckov(): Promise<void> {
     const templatePath = path.join(
       this.serverless.config.servicePath,
       '.serverless',
