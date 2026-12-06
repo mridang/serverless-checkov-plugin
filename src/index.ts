@@ -13,6 +13,7 @@ const exec = promisify(execCallback);
 export enum CheckovMode {
   Quiet = 'quiet',
   Full = 'full',
+  Summary = 'summary',
 }
 
 export interface CheckovRunnable {
