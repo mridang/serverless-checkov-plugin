@@ -19,9 +19,7 @@ export interface CheckovOutput {
 abstract class ServerlessCheckovPlugin implements Plugin {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-checkov-plugin';
-  label(): string | number {
-    return 'checkov';
-  }
+  abstract label(): string | number;
   private pullImagePromise?: Promise<{
     stdout: string;
     stderr: string;
