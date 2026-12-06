@@ -38,7 +38,7 @@ class ServerlessCheckovPlugin implements Plugin {
   }
 
   /** Starts pulling the Checkov image in the background. */
-  pullImage(_quiet: boolean, _force: boolean) {
+  pullImage(_silent: boolean, _force: boolean) {
     this.logging.log.info('Prefetching Checkov image');
     try {
       const command = `docker pull bridgecrew/checkov`;
