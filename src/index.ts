@@ -16,7 +16,7 @@ export interface CheckovResult {
 }
 
 class ServerlessCheckovPlugin implements Plugin {
-  public readonly hooks: Plugin.Hooks = {};
+  public hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-checkov-plugin';
   label(): string | number {
     return 'checkov';
