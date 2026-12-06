@@ -13,6 +13,7 @@ const exec = promisify(execCallback);
 export interface CheckovOutput {
   stdout: string;
   stderr: string;
+  code?: number;
 }
 
 class ServerlessCheckovPlugin implements Plugin {
