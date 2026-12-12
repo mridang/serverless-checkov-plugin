@@ -10,7 +10,7 @@ import type Plugin from 'serverless/classes/Plugin';
 
 const exec = promisify(execCallback);
 
-class ServerlessCheckovPlugin implements Plugin {
+class ServerlessCheckovPluginV2 implements Plugin {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-checkov-plugin';
   private pullImagePromise?: Promise<{
@@ -24,12 +24,12 @@ class ServerlessCheckovPlugin implements Plugin {
     private readonly logging: Plugin.Logging,
   ) {
     this.hooks = {
-      'before:package:initialize': this.pullImage.bind(this),
+      'before:package:initialize': this.fetchImage.bind(this),
       'before:package:finalize': this.runCheckov.bind(this),
     };
   }
 
-  pullImage() {
+  fetchImage() {
     this.logging.log.info('Prefetching Checkov image');
     try {
       const command = `docker pull bridgecrew/checkov`;
@@ -77,4 +77,4 @@ class ServerlessCheckovPlugin implements Plugin {
   }
 }
 
-export default ServerlessCheckovPlugin;
+export default ServerlessCheckovPluginV2;
