@@ -11,8 +11,8 @@ import type Plugin from 'serverless/classes/Plugin';
 const exec = promisify(execCallback);
 
 class ServerlessCheckovPlugin implements Plugin {
-  public readonly hooks: Plugin.Hooks = {};
-  public readonly name: string = 'serverless-checkov-plugin';
+  public hooks: Record<string, () => Promise<void>> = {};
+  public readonly pluginName: string = 'serverless-checkov-plugin';
   private pullImagePromise?: Promise<{
     stdout: string;
     stderr: string;
@@ -20,19 +20,20 @@ class ServerlessCheckovPlugin implements Plugin {
 
   constructor(
     private readonly serverless: Serverless,
-    _options: Serverless.Options,
+    _options: Record<string, string>,
     private readonly logging: Plugin.Logging,
+    private readonly image: string,
   ) {
     this.hooks = {
-      'before:package:initialize': this.pullImage.bind(this),
+      'before:package:initialize': async () => this.pullImage(),
       'before:package:finalize': this.runCheckov.bind(this),
     };
   }
 
-  pullImage() {
+  private pullImage() {
     this.logging.log.info('Prefetching Checkov image');
     try {
-      const command = `docker pull bridgecrew/checkov`;
+      const command = `docker pull ${this.image}`;
       this.logging.log.debug(`Command to execute is ${command}`);
       this.pullImagePromise = exec(command);
     } catch (error) {
